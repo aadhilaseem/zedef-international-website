@@ -1,0 +1,547 @@
+/**
+ * ZedEf International — V3 Interactive Engine
+ * Blurred Modals · Interactive Compare · FAQ Dropdowns · 2-Desk WhatsApp
+ */
+(function () {
+  "use strict";
+
+  const CFG = window.ZEDEF_CONFIG || {};
+  const CONTACT = CFG.contact || {};
+  const FEATURES = CFG.features || {};
+  const INDIA_WA = CONTACT.indiaWhatsAppNumber || "917907734235";
+  const UAE_WA = CONTACT.uaeWhatsAppNumber || "";
+
+  function waUrl(number, message) {
+    const clean = String(number || INDIA_WA).replace(/\D/g, "");
+    return `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
+  }
+
+  // ---- Config hydration ----
+  function hydrateConfig() {
+    document.querySelectorAll("[data-brand-name]").forEach((el) => (el.textContent = CFG.brandName || "ZedEf International"));
+    document.querySelectorAll("[data-copyright-year]").forEach((el) => (el.textContent = CFG.copyrightYear || "2026–2027"));
+    document.querySelectorAll("[data-gcc-address]").forEach((el) => (el.textContent = CONTACT.gccOfficeAddress || "New Muweilah, Sharjah, UAE"));
+    document.querySelectorAll("[data-india-address]").forEach((el) => (el.textContent = CONTACT.indiaOfficeAddress || "Kochi, Kerala, India"));
+    document.querySelectorAll("[data-india-phone]").forEach((el) => {
+      el.textContent = CONTACT.indiaPhoneDisplay || "+91 79077 34235";
+      if (el.tagName === "A") el.href = `tel:${CONTACT.indiaPhoneTel || "+917907734235"}`;
+    });
+    document.querySelectorAll("[data-email-slot]").forEach((el) => {
+      if (CONTACT.email) {
+        el.hidden = false;
+        const a = el.querySelector("a");
+        if (a) { a.textContent = CONTACT.email; a.href = `mailto:${CONTACT.email}`; }
+      } else {
+        el.hidden = true;
+      }
+    });
+    document.querySelectorAll("[data-legal-entity]").forEach((el) => (el.textContent = (CFG.legal && CFG.legal.entityName) || "ZedEf International"));
+    document.querySelectorAll("[data-legal-updated]").forEach((el) => (el.textContent = (CFG.legal && CFG.legal.lastUpdated) || "24 December 2026"));
+
+    // Build 2-desk WhatsApp selector
+    const list = document.getElementById("waDeskList");
+    if (list) {
+      const msg = "Hello ZedEf International, I would like to enquire about KG 1 to Grade 4 admissions.";
+      const uaeDesk = UAE_WA
+        ? `<a class="wa-desk" href="${waUrl(UAE_WA, msg)}" target="_blank" rel="noopener noreferrer">
+             <div><strong>${CONTACT.uaeLabel || "GCC / UAE Desk"}</strong><span>${CONTACT.uaePhoneDisplay || UAE_WA}</span></div>
+             <span class="wa-desk-badge">Chat now &rarr;</span>
+           </a>`
+        : `<a class="wa-desk" href="${waUrl(INDIA_WA, "Hello ZedEf International (GCC Enquiry), I would like to enquire about KG 1 to Grade 4 admissions.")}" target="_blank" rel="noopener noreferrer">
+             <div><strong>${CONTACT.uaeLabel || "GCC / UAE Desk"}</strong><span>UAE number updating soon — connects to Admissions</span></div>
+             <span class="wa-desk-badge soon">Connect &rarr;</span>
+           </a>`;
+
+      const indiaDesk = `<a class="wa-desk" href="${waUrl(INDIA_WA, msg)}" target="_blank" rel="noopener noreferrer">
+           <div><strong>${CONTACT.indiaLabel || "India Desk"}</strong><span>${CONTACT.indiaPhoneDisplay || "+91 79077 34235"}</span></div>
+           <span class="wa-desk-badge">Chat now &rarr;</span>
+         </a>`;
+
+      list.innerHTML = uaeDesk + indiaDesk;
+    }
+  }
+
+  // ---- Generic Modal System (blurred backdrop) ----
+  function openModalById(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModalById(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".modal-backdrop.open")) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function initModals() {
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModalById(btn.getAttribute("data-close-modal")));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModalById(backdrop.id);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModalById(m.id));
+      }
+    });
+
+    document.querySelectorAll("[data-open-apply]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openModalById("applyModal");
+        try { sessionStorage.setItem("zedef_apply_seen", "1"); } catch (_) {}
+      });
+    });
+
+    document.querySelectorAll("[data-open-wa]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openModalById("waModal");
+      });
+    });
+
+    const docsBtn = document.getElementById("openDocsBtn");
+    if (docsBtn) docsBtn.addEventListener("click", () => openModalById("docsModal"));
+
+    // Gentle auto-open once per visit
+    let seen = false;
+    try { seen = sessionStorage.getItem("zedef_apply_seen") === "1"; } catch (_) {}
+    if (FEATURES.autoOpenApplyModal && !seen && document.getElementById("applyModal")) {
+      const timer = setTimeout(() => {
+        if (!document.querySelector(".modal-backdrop.open")) {
+          openModalById("applyModal");
+          try { sessionStorage.setItem("zedef_apply_seen", "1"); } catch (_) {}
+        }
+      }, FEATURES.autoOpenDelayMs || 8500);
+      window.addEventListener("scroll", function onScroll() {
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        if (dh > 0 && window.scrollY / dh >= (FEATURES.autoOpenScrollRatio || 0.38)) {
+          clearTimeout(timer);
+          if (!seen && !document.querySelector(".modal-backdrop.open")) {
+            openModalById("applyModal");
+            try { sessionStorage.setItem("zedef_apply_seen", "1"); } catch (_) {}
+          }
+          seen = true;
+          window.removeEventListener("scroll", onScroll);
+        }
+      }, { passive: true });
+    }
+
+    // Apply Form -> WhatsApp
+    const form = document.getElementById("applyForm");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (document.getElementById("parentName").value || "").trim();
+        const code = document.getElementById("countryCode").value || "+971";
+        const phone = (document.getElementById("parentPhone").value || "").trim();
+        const grade = document.getElementById("childGrade").value || "KG 1";
+        const msg = [
+          "Hello ZedEf International Admissions,",
+          `Parent Name: ${name}`,
+          `WhatsApp: ${code} ${phone}`,
+          `Child's Grade: ${grade}`,
+          "I would like to know more about admissions.",
+        ].join("\n");
+        const target = code === "+91" ? INDIA_WA : (UAE_WA || INDIA_WA);
+        window.open(waUrl(target, msg), "_blank", "noopener,noreferrer");
+        closeModalById("applyModal");
+      });
+    }
+  }
+
+  // ---- Header & Mobile Nav ----
+  function initHeader() {
+    const header = document.querySelector(".site-header");
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+    const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    function onScroll() {
+      if (header) header.classList.toggle("scrolled", window.scrollY > 12);
+      const probe = window.scrollY + 130;
+      let activeId = "";
+      for (const sec of sections) if (sec.offsetTop <= probe) activeId = sec.id;
+      navLinks.forEach((a) => a.classList.toggle("active", activeId && a.getAttribute("href") === `#${activeId}`));
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const toggle = document.getElementById("menuToggle");
+    const drawer = document.getElementById("mobileNav");
+    if (toggle && drawer) {
+      toggle.addEventListener("click", () => {
+        const open = drawer.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      drawer.querySelectorAll("a, button").forEach((el) => el.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }));
+    }
+  }
+
+  // ---- Subtle Mouse Parallax & Hero 3D Tilt ----
+  function initMotion() {
+    const stage = document.getElementById("heroStage");
+    const photo = document.getElementById("heroPhoto");
+    const orbs = document.querySelectorAll("[data-parallax]");
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("mousemove", (e) => {
+        const cx = (e.clientX / window.innerWidth - 0.5);
+        const cy = (e.clientY / window.innerHeight - 0.5);
+        orbs.forEach((orb) => {
+          const factor = parseFloat(orb.getAttribute("data-parallax")) || 0.02;
+          orb.style.transform = `translate(${cx * factor * 900}px, ${cy * factor * 900}px)`;
+        });
+        if (stage && photo) {
+          photo.style.transform = `rotateY(${cx * 10}deg) rotateX(${-cy * 10}deg)`;
+        }
+      }, { passive: true });
+    }
+  }
+
+  // ---- Auto-Playing Interactive Physical vs. ZedEf Comparison ----
+  function initCompare() {
+    const factors = [
+      {
+        label: "Morning Routine",
+        oldTitle: "Early Rush & Commute Fatigue",
+        oldText: "Tired wake-ups, traffic jams, and long rides drain young energy before the very first lesson begins.",
+        newTitle: "Calm, Rested Readiness",
+        newText: "Learners begin relaxed and emotionally safe, ready to greet their mentor and classmates with genuine joy.",
+      },
+      {
+        label: "Individual Focus",
+        oldTitle: "One Pace for Everyone",
+        oldText: "Large classrooms leave shy or diverse learners hesitating to speak up or ask when something feels unclear.",
+        newTitle: "Every Child Truly Seen",
+        newText: "Small interactive groups, friendly mentors, and inclusive SEN support honor every learner's unique rhythm.",
+      },
+      {
+        label: "Engaged Classroom",
+        oldTitle: "Memorisation & Heavy Bags",
+        oldText: "Passive listening and rote repetition often dampen curiosity and make school feel stressful.",
+        newTitle: "Student-Centric Engaged Classroom",
+        newText: "A student-centric, actively engaged classroom where curious minds question, collaborate, and turn every idea into joyful discovery.",
+      },
+      {
+        label: "Parent Clarity",
+        oldTitle: "Delayed Term-End Updates",
+        oldText: "Parents often learn about gaps or strengths only weeks later during formal meetings.",
+        newTitle: "Real-Time Partnership",
+        newText: "Clear attendance reports, PTM announcements, mentor conversations, and progress updates live inside one calm dashboard.",
+      },
+      {
+        label: "Well-Being",
+        oldTitle: "Long Exhausting Days",
+        oldText: "Extended routines leave little energy left for family bonding, rest, or creative hobbies.",
+        newTitle: "15–20 Min Daily Physical & Wellness",
+        newText: "Dedicated 15–20 minutes of Physical & Wellness activities alongside mindful breaks protect emotional balance, posture, and eye health.",
+      },
+    ];
+
+    const stage = document.getElementById("cmpStage");
+    const tabs = document.querySelectorAll(".cmp-tab");
+    const modes = document.querySelectorAll("[data-cmp-mode]");
+    const progress = document.getElementById("cmpProgress");
+    const dotsWrap = document.getElementById("cmpDots");
+    if (!stage || !tabs.length) return;
+
+    let currentIdx = 0;
+    let currentMode = "zedef";
+    let autoTimer = null;
+    let paused = false;
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = factors
+        .map((_, i) => `<button class="cmp-dot ${i === 0 ? "active" : ""}" type="button" aria-label="View factor ${i + 1}" data-cmp-dot="${i}"></button>`)
+        .join("");
+    }
+
+    function restartProgress() {
+      if (!progress) return;
+      progress.classList.remove("running");
+      void progress.offsetWidth;
+      if (!paused) progress.classList.add("running");
+    }
+
+    function render() {
+      const f = factors[currentIdx];
+      tabs.forEach((t, i) => {
+        const active = i === currentIdx;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll(".cmp-dot").forEach((d, i) => d.classList.toggle("active", i === currentIdx));
+      }
+      modes.forEach((m) => m.classList.toggle("active", m.getAttribute("data-cmp-mode") === currentMode));
+
+      stage.innerHTML = `
+        <div class="cmp-side traditional ${currentMode === "traditional" ? "focused" : "dimmed"}">
+          <span class="cmp-side-label">Traditional Physical School</span>
+          <h3>${f.oldTitle}</h3>
+          <p>${f.oldText}</p>
+        </div>
+        <div class="cmp-side zedef ${currentMode === "zedef" ? "focused" : "dimmed"}">
+          <span class="cmp-side-label">At ZedEf International</span>
+          <h3>${f.newTitle}</h3>
+          <p>${f.newText}</p>
+        </div>
+      `;
+      restartProgress();
+    }
+
+    function startAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => {
+        if (!paused) {
+          currentIdx = (currentIdx + 1) % factors.length;
+          render();
+        }
+      }, 4500);
+    }
+
+    tabs.forEach((t, i) => t.addEventListener("click", () => { currentIdx = i; render(); startAuto(); }));
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll(".cmp-dot").forEach((d, i) => d.addEventListener("click", () => { currentIdx = i; render(); startAuto(); }));
+    }
+    modes.forEach((m) => m.addEventListener("click", () => { currentMode = m.getAttribute("data-cmp-mode"); render(); }));
+
+    stage.addEventListener("mouseenter", () => { paused = true; if (progress) progress.classList.remove("running"); });
+    stage.addEventListener("mouseleave", () => { paused = false; restartProgress(); });
+
+    render();
+    startAuto();
+  }
+
+  // ---- Config-Driven Fee Details Section ----
+  function initFees() {
+    const shell = document.getElementById("feeShell");
+    if (!shell) return;
+    const feeCfg = CFG.fees || {};
+    const showNums = Boolean(feeCfg.showPublishedAmounts);
+    const cur = feeCfg.currency || "AED";
+    const rows = feeCfg.rows || [];
+
+    shell.innerHTML = `
+      <div class="fee-highlight-bar">
+        <div>
+          <strong>${feeCfg.planHeadline || "10-Month Academic Plan"}</strong>
+          <span>${feeCfg.planSummary || "First 5 months advance · Next 5 months free · Zero vacation fee."}</span>
+        </div>
+        <button class="btn btn-white btn-sm" type="button" data-open-apply>Request Fee Sheet &rarr;</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="fee-table">
+          <thead>
+            <tr>
+              <th>Grade Group</th>
+              <th>Admission Fee</th>
+              <th>Tuition Plan</th>
+              <th>Learning Kit</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                <td><strong>${r.grade}</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">${r.note || ""}</span></td>
+                <td>${showNums && r.admission ? `${cur} ${r.admission}` : `<span class="fee-badge-pending">Shared on Counselling</span>`}</td>
+                <td>${showNums && r.tuition ? `${cur} ${r.tuition}` : `<span class="fee-badge-pending">5 + 5 Plan</span>`}</td>
+                <td>${showNums && r.kit ? `${cur} ${r.kit}` : `<span class="fee-badge-pending">Shared on Counselling</span>`}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p class="fee-foot-note">Final approved fee figures are shared transparently by our Admissions team during counselling. No hidden fees or surprise charges.</p>
+    `;
+
+    shell.querySelectorAll("[data-open-apply]").forEach((btn) => {
+      btn.addEventListener("click", (e) => { e.preventDefault(); openModalById("applyModal"); });
+    });
+  }
+
+  // ---- School Day Cards -> Blurred Focus Modal (NO clock times!) ----
+  function initDayCards() {
+    const items = [
+      {
+        badge: "Opening Experience",
+        title: "Morning Assembly & Wellness Activities",
+        desc: "A joyful, heart-warming start that grounds every child emotionally before learning begins—combining greetings, mindful breathing, gentle movement, and inspiring value reflections.",
+        points: [
+          "Builds warmth, belonging, and positive mindset",
+          "Simple wellness stretches and calm focus habits",
+          "Encourages confident speaking in front of peers",
+        ],
+      },
+      {
+        badge: "Class Block · 40 min",
+        title: "Interactive Live Class",
+        desc: "Engaging, concept-rich sessions led by friendly mentors using stories, questioning, collaborative games, and visual 3D aids designed for short primary attention spans.",
+        points: [
+          "Active participation—every learner gets a voice",
+          "Strengths-based encouragement with zero pressure",
+          "Blends core CBSE clarity with signature curiosity",
+        ],
+      },
+      {
+        badge: "Refresh Break · 10 min",
+        title: "Mindful Screen Break",
+        desc: "A deliberate pause away from screens so young eyes rest, bodies stretch, and minds reset cleanly before the next engaging block.",
+        points: [
+          "Supports healthy eye-care and hydration habits",
+          "Prevents screen fatigue and keeps energy balanced",
+          "Simple movement reset between focused sessions",
+        ],
+      },
+      {
+        badge: "Class Block · 40 min",
+        title: "Mentor-Guided Practice",
+        desc: "Hands-on practice, language expression, and collaborative challenges where mentors observe individual needs closely and support SEN or diverse paces patiently.",
+        points: [
+          "Gentle real-time feedback that builds self-belief",
+          "Includes Voice Studio, global languages & aptitude fun",
+          "Every child celebrates small wins daily",
+        ],
+      },
+      {
+        badge: "Hands-On Exploration",
+        title: "STEM & WonderBox Time",
+        desc: "Offline tactile discovery where learners design, build, test, and proudly share their creations—turning curiosity into lasting real-world mastery.",
+        points: [
+          "Predict–Build–Show discovery right at the study desk",
+          "Sparks creativity, patience, and independent thinking",
+          "Celebrates process and curiosity over rote copying",
+        ],
+      },
+    ];
+
+    const body = document.getElementById("dayModalBody");
+    document.querySelectorAll("[data-day-idx]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const d = items[parseInt(card.getAttribute("data-day-idx"), 10)];
+        if (!d || !body) return;
+        body.innerHTML = `
+          <span class="pill-badge"><span class="dot"></span>${d.badge}</span>
+          <h3 id="dayModalTitle">${d.title}</h3>
+          <p class="modal-sub">${d.desc}</p>
+          <ul class="modal-list">
+            ${d.points.map((p) => `<li><span class="check-dot" aria-hidden="true">&#10003;</span><span>${p}</span></li>`).join("")}
+          </ul>
+          <div class="modal-actions">
+            <button class="btn btn-amber" type="button" data-jump-apply>Enquire about our routine &rarr;</button>
+          </div>
+        `;
+        const jump = body.querySelector("[data-jump-apply]");
+        if (jump) jump.addEventListener("click", () => {
+          closeModalById("dayModal");
+          openModalById("applyModal");
+        });
+        openModalById("dayModal");
+      });
+    });
+  }
+
+  // ---- Parent Dashboard (LMS) — ONLY 3 Requested Tabs! ----
+  function initLms() {
+    const data = {
+      attendance: [
+        { title: "Monthly Presence Summary", sub: "Consistent live class participation", pill: "96% Present", cls: "present" },
+        { title: "Morning Assembly & Wellness", sub: "Active warm check-in attendance", pill: "Consistent", cls: "present" },
+        { title: "Innovation Lab Participation", sub: "Active creative & hands-on session engagement", pill: "Completed", cls: "present" },
+        { title: "Leave Request Note", sub: "Submit and track excused days easily", pill: "Up to date", cls: "info" },
+      ],
+      messages: [
+        { title: "Parent-Teacher Meeting (PTM)", sub: "Scheduled PTM announcement, timing & mentor discussion notes", pill: "Upcoming PTM", cls: "warn" },
+        { title: "Management Announcement", sub: "Term Innovation & Creative Showcase highlights", pill: "New", cls: "warn" },
+        { title: "Mentor Conversation", sub: "Note on speaking confidence growth this week", pill: "Replied", cls: "info" },
+        { title: "Wellness Reminder", sub: "Dedicated 15–20 min Physical & Wellness & eye-break tips", pill: "Read", cls: "present" },
+      ],
+      progress: [
+        { title: "English Communication", sub: "Reading fluency & expressive confidence", pill: "Exceeding", cls: "present" },
+        { title: "Mathematics Mastery", sub: "Number sense & logical reasoning", pill: "Strong", cls: "present" },
+        { title: "STEM & Discovery Portfolio", sub: "Curiosity, building & explanation skills", pill: "Excellent", cls: "present" },
+        { title: "Social & Emotional Growth", sub: "Teamwork, kindness & active listening", pill: "Thriving", cls: "info" },
+      ],
+    };
+
+    const tabs = document.querySelectorAll(".lms-tab");
+    const body = document.getElementById("lmsBody");
+    if (!tabs.length || !body) return;
+
+    function render(key) {
+      tabs.forEach((t) => {
+        const active = t.getAttribute("data-lms-tab") === key;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      body.innerHTML = data[key].map((r) => `
+        <div class="lms-row">
+          <div><strong>${r.title}</strong><span>${r.sub}</span></div>
+          <span class="status-pill ${r.cls}">${r.pill}</span>
+        </div>`).join("");
+    }
+    tabs.forEach((t) => t.addEventListener("click", () => render(t.getAttribute("data-lms-tab"))));
+    render("attendance");
+  }
+
+  // ---- FAQ Dropdown Category Panels ----
+  function initFaq() {
+    document.querySelectorAll(".faq-cat-block").forEach((block) => {
+      const btn = block.querySelector(".faq-cat-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const isOpen = block.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+  }
+
+  // ---- Scroll Reveals ----
+  function initReveals() {
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+    items.forEach((el) => io.observe(el));
+    setTimeout(() => {
+      items.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight + 80) el.classList.add("is-visible");
+      });
+    }, 300);
+  }
+
+  // Boot
+  hydrateConfig();
+  initHeader();
+  initModals();
+  initMotion();
+  initCompare();
+  initFees();
+  initDayCards();
+  initLms();
+  initFaq();
+  initReveals();
+})();

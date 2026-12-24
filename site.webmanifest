@@ -1,0 +1,21 @@
+{
+  "name": "ZedEf International",
+  "short_name": "ZedEf",
+  "description": "Live CBSE-aligned online primary school (KG 1 to Grade 4) — Excellence Beyond Boundaries.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#023E74",
+  "theme_color": "#023E74",
+  "icons": [
+    {
+      "src": "assets/brand/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
