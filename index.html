@@ -42,7 +42,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="assets/css/styles.min.css?v=4">
+  <link rel="stylesheet" href="assets/css/styles.min.css?v=5">
 
   <!-- Google Rich Results Schema (@graph: Organization + WebSite + FAQPage) -->
   <script type="application/ld+json">
@@ -403,69 +403,124 @@
       </div>
     </section>
 
-    <!-- WHY CHOOSE ZedEf — Sticky Split + Staggered 3D-Icon Bento Pillars -->
-    <section class="section section-white" id="why-choose" style="padding-bottom:96px;">
+    <!-- WHY CHOOSE ZedEf — Premium Interactive Bento Showcase -->
+    <section class="section" id="why-choose">
       <div class="container">
         <div class="why-choose-layout">
           <div class="why-choose-intro reveal from-left">
             <span class="pill-badge"><span class="dot"></span>Why Choose ZedEf</span>
             <h2>Built to nurture the <span class="grad-text">whole child</span></h2>
             <p>
-              We combine structured inquiry-based learning with cross-curricular themes aligned to <strong>NEP 2020 &amp; NCERT</strong> foundations—guided by hand-picked, digitally fluent mentors who know how to make young learners feel seen, capable, and genuinely excited to learn.
+              We blend structured inquiry-based learning with cross-curricular themes—led by hand-picked, digitally fluent mentors who make every young learner feel capable, heard, and genuinely excited to learn.
             </p>
+
+            <div class="why-align-card">
+              <span class="icon-3d sm" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-blue)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M18 22h28v24a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V22z" fill="#fff"/><path d="M24 30h16M24 37h11" stroke="#0255A0" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="18" r="8" fill="#48C04E"/></svg>
+              </span>
+              <div>
+                <strong>NEP 2020 &amp; NCERT Aligned</strong>
+                <span>Cross-curricular thematic foundations</span>
+              </div>
+            </div>
+
+            <div class="why-live-indicator" id="whyLiveIndicator" aria-live="polite">
+              <div class="why-live-num"><span id="whyActiveNum">01</span><small> / 06</small></div>
+              <div class="why-live-text">
+                <strong id="whyActiveTitle">Skill-Based Mastery</strong>
+                <span id="whyActiveTag">Confidence First · Hover or tap any card</span>
+              </div>
+            </div>
+
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
               <button class="btn btn-amber" type="button" data-open-apply>Apply now &rarr;</button>
               <button class="btn btn-outline" type="button" data-open-wa>Talk to Admissions</button>
             </div>
           </div>
 
-          <div class="pillar-grid">
-            <article class="pillar-card p-teal reveal">
-              <span class="icon-3d sm" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-teal)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M18 42l8-10 8 6 12-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="22" r="4" fill="#FFE073"/></svg>
-              </span>
+          <div class="pillar-grid" id="pillarGrid">
+            <article class="pillar-card p-teal active reveal" data-pillar-num="01" data-pillar-title="Skill-Based Mastery" data-pillar-tag="Confidence First">
+              <div class="pillar-head">
+                <div class="pillar-icon-wrap">
+                  <span class="icon-3d sm" aria-hidden="true">
+                    <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-teal)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M18 42l8-10 8 6 12-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="22" r="4.5" fill="#FFE073"/></svg>
+                  </span>
+                </div>
+                <span class="pillar-num">01</span>
+              </div>
               <h3>Skill-Based Mastery</h3>
-              <p>Blends purposeful play, creative exploration, and real-world thinking so learners build lasting confidence and competence—never rote memory.</p>
+              <p>Purposeful play, creative inquiry, and real-world thinking replace rote memorisation—helping learners discover genuine confidence and competence.</p>
+              <span class="pillar-tag">Confidence First</span>
             </article>
 
-            <article class="pillar-card p-blue reveal delay-1">
-              <span class="icon-3d sm" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-blue)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M24 32l6 6 11-12" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
+            <article class="pillar-card p-blue reveal delay-1" data-pillar-num="02" data-pillar-title="Holistic Growth" data-pillar-tag="Future Ready">
+              <div class="pillar-head">
+                <div class="pillar-icon-wrap">
+                  <span class="icon-3d sm" aria-hidden="true">
+                    <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-blue)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M24 32l6 6 11-12" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+                <span class="pillar-num">02</span>
+              </div>
               <h3>Holistic Growth</h3>
-              <p>Unites listening, speaking, reading, and writing alongside values, character, and balanced academic foundations for future school readiness.</p>
+              <p>Integrates listening, speaking, reading, and writing alongside character, curiosity, and balanced academic foundations for long-term readiness.</p>
+              <span class="pillar-tag">Future Ready</span>
             </article>
 
-            <article class="pillar-card p-green reveal">
-              <span class="icon-3d sm" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-green)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M32 16l4.6 9.8 10.6 1.2-7.8 7.4 2 10.6L32 39.8 22.6 45l2-10.6-7.8-7.4 10.6-1.2z" fill="#fff"/></svg>
-              </span>
+            <article class="pillar-card p-green reveal" data-pillar-num="03" data-pillar-title="Activity-Driven Discovery" data-pillar-tag="Active Curiosity">
+              <div class="pillar-head">
+                <div class="pillar-icon-wrap">
+                  <span class="icon-3d sm" aria-hidden="true">
+                    <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-green)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M32 15l4.8 10 11 1.3-8.1 7.6 2.1 10.9L32 39.4 22.2 44.8l2.1-10.9-8.1-7.6 11-1.3z" fill="#fff"/></svg>
+                  </span>
+                </div>
+                <span class="pillar-num">03</span>
+              </div>
               <h3>Activity-Driven Discovery</h3>
-              <p>Inside a student-centric classroom, children question, experiment, and solve practical challenges—turning curiosity into active ownership.</p>
+              <p>In a student-centric classroom, young minds question, explore, and solve practical challenges—turning every lesson into active ownership.</p>
+              <span class="pillar-tag">Active Curiosity</span>
             </article>
 
-            <article class="pillar-card p-amber reveal delay-1">
-              <span class="icon-3d sm" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-amber)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M20 22h24M20 32h24M20 42h24" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="28" cy="22" r="4" fill="#023E74"/><circle cx="38" cy="32" r="4" fill="#023E74"/><circle cx="26" cy="42" r="4" fill="#023E74"/></svg>
-              </span>
+            <article class="pillar-card p-amber reveal delay-1" data-pillar-num="04" data-pillar-title="Adaptable Learning Pace" data-pillar-tag="Your Child's Pace">
+              <div class="pillar-head">
+                <div class="pillar-icon-wrap">
+                  <span class="icon-3d sm" aria-hidden="true">
+                    <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-amber)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M20 22h24M20 32h24M20 42h24" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="28" cy="22" r="4.5" fill="#023E74"/><circle cx="38" cy="32" r="4.5" fill="#023E74"/><circle cx="26" cy="42" r="4.5" fill="#023E74"/></svg>
+                  </span>
+                </div>
+                <span class="pillar-num">04</span>
+              </div>
               <h3>Adaptable Learning Pace</h3>
-              <p>Thoughtfully shaped around each child's strengths, comfort, focus needs, and skill goals—supporting both gentle pacing and curious stretch.</p>
+              <p>Thoughtfully shaped around each child's strengths, focus needs, and learning goals—offering both gentle pacing and enriching challenge.</p>
+              <span class="pillar-tag">Your Child's Pace</span>
             </article>
 
-            <article class="pillar-card p-coral reveal">
-              <span class="icon-3d sm" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-coral)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M32 46s-14-8.2-14-18a8.2 8.2 0 0 1 14-5.8A8.2 8.2 0 0 1 46 28c0 9.8-14 18-14 18z" fill="#fff"/></svg>
-              </span>
+            <article class="pillar-card p-coral reveal" data-pillar-num="05" data-pillar-title="Social & Emotional Care" data-pillar-tag="Emotional Safety">
+              <div class="pillar-head">
+                <div class="pillar-icon-wrap">
+                  <span class="icon-3d sm" aria-hidden="true">
+                    <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-coral)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M32 46s-14-8.2-14-18a8.2 8.2 0 0 1 14-5.8A8.2 8.2 0 0 1 46 28c0 9.8-14 18-14 18z" fill="#fff"/></svg>
+                  </span>
+                </div>
+                <span class="pillar-num">05</span>
+              </div>
               <h3>Social &amp; Emotional Care</h3>
-              <p>Warm peer connection, mindful wellness habits, and empathetic mentors help learners express feelings, build positive self-image, and thrive socially.</p>
+              <p>Warm peer connection, mindful wellness routines, and empathetic mentors nurture positive self-image, kindness, and real friendships.</p>
+              <span class="pillar-tag">Emotional Safety</span>
             </article>
 
-            <article class="pillar-card p-purple reveal delay-1">
-              <span class="icon-3d sm" aria-hidden="true">
-                <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-purple)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M18 22h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H28l-10 6v-6a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4z" fill="#fff"/><path d="M24 31h16M24 37h10" stroke="#5242D4" stroke-width="3.5" stroke-linecap="round"/></svg>
-              </span>
+            <article class="pillar-card p-purple reveal delay-1" data-pillar-num="06" data-pillar-title="Language & Expression" data-pillar-tag="Global Voice">
+              <div class="pillar-head">
+                <div class="pillar-icon-wrap">
+                  <span class="icon-3d sm" aria-hidden="true">
+                    <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g3d-purple)"/><ellipse cx="26" cy="18" rx="16" ry="8" fill="url(#g3d-shine)"/><path d="M18 22h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H28l-10 6v-6a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4z" fill="#fff"/><path d="M24 31h16M24 37h10" stroke="#5242D4" stroke-width="3.5" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <span class="pillar-num">06</span>
+              </div>
               <h3>Language &amp; Expression</h3>
-              <p>Strong everyday English paired with joyful storytelling and global language exposure so young learners speak, read, and write with clarity.</p>
+              <p>Strong everyday English paired with joyful storytelling and global language exposure—raising clear, articulate, confident communicators.</p>
+              <span class="pillar-tag">Global Voice</span>
             </article>
           </div>
         </div>
@@ -967,7 +1022,7 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
   </button>
 
-  <script src="site-config.js?v=4" defer></script>
-  <script src="assets/js/app.min.js?v=4" defer></script>
+  <script src="site-config.js?v=5" defer></script>
+  <script src="assets/js/app.min.js?v=5" defer></script>
 </body>
 </html>

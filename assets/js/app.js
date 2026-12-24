@@ -463,6 +463,32 @@
     });
   }
 
+  // ---- Why Choose ZedEf Interactive Spotlight & Live Indicator ----
+  function initPillars() {
+    const cards = document.querySelectorAll(".pillar-card");
+    const numEl = document.getElementById("whyActiveNum");
+    const titleEl = document.getElementById("whyActiveTitle");
+    const tagEl = document.getElementById("whyActiveTag");
+    if (!cards.length) return;
+
+    function activate(card) {
+      cards.forEach((c) => c.classList.toggle("active", c === card));
+      if (numEl) numEl.textContent = card.getAttribute("data-pillar-num") || "01";
+      if (titleEl) titleEl.textContent = card.getAttribute("data-pillar-title") || "";
+      if (tagEl) tagEl.textContent = (card.getAttribute("data-pillar-tag") || "") + " · Hover or tap any card";
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("mouseenter", () => activate(card));
+      card.addEventListener("click", () => activate(card));
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+        card.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+      });
+    });
+  }
+
   // ---- Scroll Reveals ----
   function initReveals() {
     const items = document.querySelectorAll(".reveal");
@@ -496,5 +522,6 @@
   initDayCards();
   initLms();
   initFaq();
+  initPillars();
   initReveals();
 })();
