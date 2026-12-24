@@ -635,6 +635,87 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
 .method-pill strong { display: block; font-family: var(--font-display); font-size: 0.94rem; color: var(--navy-deep); margin-bottom: 3px; }
 .method-pill span { font-size: 0.82rem; color: var(--ink-muted); }
 
+/* Why Choose ZedEf — Sticky Split + 3D-Icon Bento Pillars (Original ZedEf Model) */
+.why-choose-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 52px;
+  align-items: start;
+}
+.why-choose-intro {
+  position: sticky;
+  top: calc(var(--header-h) + 34px);
+}
+.why-choose-intro h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.why-choose-intro p {
+  font-size: 1.03rem;
+  color: var(--ink-secondary);
+  margin-bottom: 26px;
+}
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.pillar-card {
+  position: relative;
+  border-radius: 26px;
+  padding: 26px 24px;
+  background: #FFFFFF;
+  border: 1.5px solid #E9F2F8;
+  box-shadow: 0 14px 34px rgba(2, 62, 116, 0.07);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+.pillar-card:nth-child(even) { transform: translateY(18px); }
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 5px;
+  border-radius: 26px 0 0 26px;
+  background: var(--pillar-accent, var(--grad-teal));
+}
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 46px rgba(2, 62, 116, 0.13);
+  border-color: rgba(0, 159, 184, 0.32);
+}
+.pillar-card:nth-child(even):hover { transform: translateY(10px); }
+.pillar-card:hover .icon-3d { transform: scale(1.1) rotate(-4deg); }
+.pillar-card .icon-3d { margin-bottom: 14px; }
+.pillar-card h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy-deep);
+  margin-bottom: 8px;
+}
+.pillar-card p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+.pillar-card.p-teal { --pillar-accent: var(--grad-teal); background: linear-gradient(160deg, #FFFFFF 60%, #ECFBFE 100%); }
+.pillar-card.p-blue { --pillar-accent: var(--grad-blue); background: linear-gradient(160deg, #FFFFFF 60%, #EDF6FF 100%); }
+.pillar-card.p-green { --pillar-accent: var(--grad-green); background: linear-gradient(160deg, #FFFFFF 60%, #EDF9F0 100%); }
+.pillar-card.p-amber { --pillar-accent: var(--grad-amber); background: linear-gradient(160deg, #FFFFFF 60%, #FFF7E8 100%); }
+.pillar-card.p-coral { --pillar-accent: var(--grad-coral); background: linear-gradient(160deg, #FFFFFF 60%, #FFF0EE 100%); }
+.pillar-card.p-purple { --pillar-accent: var(--grad-purple); background: linear-gradient(160deg, #FFFFFF 60%, #F2F0FF 100%); }
+
+@media (max-width: 960px) {
+  .why-choose-layout { grid-template-columns: 1fr; gap: 32px; }
+  .why-choose-intro { position: static; }
+}
+@media (max-width: 640px) {
+  .pillar-grid { grid-template-columns: 1fr; }
+  .pillar-card:nth-child(even) { transform: none; }
+  .pillar-card:nth-child(even):hover { transform: translateY(-4px); }
+}
+
 /* SEN / Every Child Is Unique Spotlight */
 .sen-banner {
   background: linear-gradient(135deg, #F4F1FF 0%, #EAF7FF 52%, #EDF9F1 100%);
