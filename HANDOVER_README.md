@@ -32,9 +32,8 @@ website/
 Open **`site-config.js`** — no HTML edits needed for routine changes:
 1. **Add UAE WhatsApp Number:** Fill `contact.uaePhoneDisplay` and `contact.uaeWhatsAppNumber` (digits only). Both desks appear automatically in the WhatsApp selector.
 2. **Add Official Email ID:** Fill `contact.email`. Appears automatically in Contact and `privacy.html`.
-3. **Publish Approved Fee Amounts:** Fill `fees.rows`, set `fees.currency`, and change `fees.showPublishedAmounts` to `true`.
-4. **Update Legal Entity Name:** Edit `legal.entityName` once finalised.
-5. **Re-minify note:** If you edit `styles.css` or `app.js`, remember to update `styles.min.css` / `app.min.js` (or point `index.html` to the unminified source while developing).
+3. **Update Legal Entity Name:** Edit `legal.entityName` once finalised.
+4. **Re-minify note:** If you edit `styles.css` or `app.js`, remember to update `styles.min.css` / `app.min.js` (or point `index.html` to the unminified source while developing).
 
 ---
 

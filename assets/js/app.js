@@ -327,52 +327,6 @@
     startAuto();
   }
 
-  // ---- Config-Driven Fee Details Section ----
-  function initFees() {
-    const shell = document.getElementById("feeShell");
-    if (!shell) return;
-    const feeCfg = CFG.fees || {};
-    const showNums = Boolean(feeCfg.showPublishedAmounts);
-    const cur = feeCfg.currency || "AED";
-    const rows = feeCfg.rows || [];
-
-    shell.innerHTML = `
-      <div class="fee-highlight-bar">
-        <div>
-          <strong>${feeCfg.planHeadline || "10-Month Academic Plan"}</strong>
-          <span>${feeCfg.planSummary || "First 5 months advance · Next 5 months free · Zero vacation fee."}</span>
-        </div>
-        <button class="btn btn-white btn-sm" type="button" data-open-apply>Request Fee Sheet &rarr;</button>
-      </div>
-      <div style="overflow-x:auto;">
-        <table class="fee-table">
-          <thead>
-            <tr>
-              <th>Grade Group</th>
-              <th>Admission Fee</th>
-              <th>Tuition Plan</th>
-              <th>Learning Kit</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map((r) => `
-              <tr>
-                <td><strong>${r.grade}</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">${r.note || ""}</span></td>
-                <td>${showNums && r.admission ? `${cur} ${r.admission}` : `<span class="fee-badge-pending">Shared on Counselling</span>`}</td>
-                <td>${showNums && r.tuition ? `${cur} ${r.tuition}` : `<span class="fee-badge-pending">5 + 5 Plan</span>`}</td>
-                <td>${showNums && r.kit ? `${cur} ${r.kit}` : `<span class="fee-badge-pending">Shared on Counselling</span>`}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-      <p class="fee-foot-note">Final approved fee figures are shared transparently by our Admissions team during counselling. No hidden fees or surprise charges.</p>
-    `;
-
-    shell.querySelectorAll("[data-open-apply]").forEach((btn) => {
-      btn.addEventListener("click", (e) => { e.preventDefault(); openModalById("applyModal"); });
-    });
-  }
-
   // ---- School Day Cards -> Blurred Focus Modal (NO clock times!) ----
   function initDayCards() {
     const items = [
@@ -539,7 +493,6 @@
   initModals();
   initMotion();
   initCompare();
-  initFees();
   initDayCards();
   initLms();
   initFaq();

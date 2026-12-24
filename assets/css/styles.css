@@ -806,66 +806,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   background: var(--teal);
 }
 
-/* Fee Structure Card */
-.fee-shell {
-  max-width: 920px;
-  margin: 0 auto;
-  background: #FFFFFF;
-  border-radius: 28px;
-  padding: 36px 34px;
-  box-shadow: var(--shadow-card);
-  border: 1.5px solid #E8F2F8;
-}
-.fee-highlight-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 20px 24px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #023E74 0%, #007A8E 100%);
-  color: #FFFFFF;
-  margin-bottom: 24px;
-}
-.fee-highlight-bar strong { display: block; font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 2px; }
-.fee-highlight-bar span { font-size: 0.9rem; color: rgba(235, 248, 255, 0.9); }
-.fee-table { width: 100%; border-collapse: collapse; }
-.fee-table th {
-  text-align: left;
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--teal-dark);
-  padding: 12px 14px;
-  border-bottom: 2px solid #E6F0F6;
-}
-.fee-table td {
-  padding: 15px 14px;
-  font-size: 0.94rem;
-  color: var(--ink-secondary);
-  border-bottom: 1px solid #EEF4F8;
-}
-.fee-table td strong { color: var(--navy-deep); font-family: var(--font-display); }
-.fee-table tr:last-child td { border-bottom: 0; }
-.fee-badge-pending {
-  display: inline-block;
-  padding: 4px 11px;
-  border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: var(--sky-bg);
-  color: var(--blue);
-}
-.fee-foot-note {
-  margin-top: 18px;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  text-align: center;
-}
-
 /* School Day Cards (Click opens BLURRED detail modal!) */
 .day-meta-strip {
   display: flex;
@@ -1333,8 +1273,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
 }
 
 @media (max-width: 640px) {
-  .fee-shell { padding: 24px 18px; }
-  .fee-table th, .fee-table td { padding: 11px 8px; font-size: 0.84rem; }
   .container { padding: 0 18px; }
   .section { padding: 60px 0; }
   .brand-logo { height: 38px; }

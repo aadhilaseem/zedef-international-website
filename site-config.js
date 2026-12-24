@@ -46,19 +46,6 @@ window.ZEDEF_CONFIG = {
     lastUpdated: "24 December 2026",
   },
 
-  // Fee Structure (Amounts pending written Management approval — edit here to publish live!)
-  fees: {
-    showPublishedAmounts: false, // Set to true once Management approves exact figures
-    currency: "AED",
-    planHeadline: "10-Month Academic Plan",
-    planSummary: "First 5 months payable upfront · Next 5 months completely free · Zero fee during the 2-month vacation.",
-    rows: [
-      { grade: "KG 1 & KG 2", admission: "", tuition: "", kit: "", note: "Foundation & Play-Based" },
-      { grade: "Grade 1 & Grade 2", admission: "", tuition: "", kit: "", note: "Core Primary + Signature Labs" },
-      { grade: "Grade 3 & Grade 4", admission: "", tuition: "", kit: "", note: "Upper Primary + STEM & Aptitude" },
-    ],
-  },
-
   features: {
     enableFreeDemo: false,
     enableReferral: false,
