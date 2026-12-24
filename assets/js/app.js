@@ -471,16 +471,35 @@
     const tagEl = document.getElementById("whyActiveTag");
     if (!cards.length) return;
 
-    function activate(card) {
-      cards.forEach((c) => c.classList.toggle("active", c === card));
+    function activate(card, toggleIfSame) {
+      const alreadyActive = card.classList.contains("active");
+      const isMobile = window.innerWidth <= 640;
+      if (toggleIfSame && isMobile && alreadyActive) {
+        card.classList.remove("active");
+        card.setAttribute("aria-expanded", "false");
+        return;
+      }
+      cards.forEach((c) => {
+        const on = c === card;
+        c.classList.toggle("active", on);
+        c.setAttribute("aria-expanded", String(on));
+      });
       if (numEl) numEl.textContent = card.getAttribute("data-pillar-num") || "01";
       if (titleEl) titleEl.textContent = card.getAttribute("data-pillar-title") || "";
       if (tagEl) tagEl.textContent = (card.getAttribute("data-pillar-tag") || "") + " · Hover or tap any card";
     }
 
     cards.forEach((card) => {
-      card.addEventListener("mouseenter", () => activate(card));
-      card.addEventListener("click", () => activate(card));
+      card.addEventListener("mouseenter", () => {
+        if (window.innerWidth > 640) activate(card, false);
+      });
+      card.addEventListener("click", () => activate(card, true));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate(card, true);
+        }
+      });
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);

@@ -875,14 +875,86 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
 .pillar-card.p-coral { --pillar-accent: var(--grad-coral); --pillar-soft: #FFECEA; --pillar-glow: rgba(255, 136, 117, 0.22); --pillar-ring: rgba(224, 75, 66, 0.36); --pillar-text: #BA3730; --pillar-num-active: rgba(224, 75, 66, 0.28); }
 .pillar-card.p-purple { --pillar-accent: var(--grad-purple); --pillar-soft: #EFECFF; --pillar-glow: rgba(143, 128, 255, 0.22); --pillar-ring: rgba(88, 72, 214, 0.36); --pillar-text: #4B3CC4; --pillar-num-active: rgba(88, 72, 214, 0.28); }
 
+.pillar-toggle-icon {
+  display: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pillar-soft, #EAF8FB);
+  color: var(--pillar-text, var(--navy));
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s ease, background 0.24s ease, color 0.24s ease;
+}
+.pillar-mobile-meta { display: none; }
+.pillar-body { position: relative; z-index: 1; }
+
 @media (max-width: 960px) {
   .why-choose-layout { grid-template-columns: 1fr; gap: 36px; }
   .why-choose-intro { position: static; }
 }
 @media (max-width: 640px) {
-  #why-choose { padding: 68px 0 76px; }
-  .pillar-grid { grid-template-columns: 1fr; gap: 16px; }
+  #why-choose { padding: 62px 0 68px; }
+  .why-live-indicator { display: none; }
+  .pillar-grid { grid-template-columns: 1fr; gap: 12px; }
   .pillar-card:nth-child(even) { margin-top: 0; }
+  .pillar-card {
+    padding: 16px 18px;
+    border-radius: 22px;
+  }
+  .pillar-card:hover,
+  .pillar-card.active { transform: none; }
+  .pillar-head {
+    align-items: center;
+    margin-bottom: 0;
+    gap: 14px;
+  }
+  .pillar-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    flex-shrink: 0;
+  }
+  .pillar-icon-wrap .icon-3d { width: 32px; height: 32px; }
+  .pillar-num { display: none; }
+  .pillar-mobile-meta {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+  .pillar-mobile-meta strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--navy-deep);
+    line-height: 1.25;
+  }
+  .pillar-mobile-meta span {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--pillar-text, var(--teal-dark));
+  }
+  .pillar-toggle-icon { display: inline-flex; }
+  .pillar-card.active .pillar-toggle-icon {
+    transform: rotate(180deg);
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+  /* Hide desktop title & collapse body cleanly on mobile unless active */
+  .pillar-body {
+    display: none;
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid #EDF3F8;
+    animation: slideFadeIn 0.26s ease;
+  }
+  .pillar-body h3 { display: none; }
+  .pillar-body p { margin-bottom: 12px; font-size: 0.92rem; }
+  .pillar-card.active .pillar-body { display: block; }
 }
 
 /* SEN / Every Child Is Unique Spotlight */
