@@ -680,29 +680,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   color: var(--ink-secondary);
   margin-bottom: 22px;
 }
-.why-align-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(0, 159, 184, 0.18);
-  box-shadow: 0 12px 28px rgba(2, 62, 116, 0.07);
-  margin-bottom: 22px;
-}
-.why-align-card strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.94rem;
-  color: var(--navy-deep);
-}
-.why-align-card span {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-}
 .why-live-indicator {
   display: flex;
   align-items: center;
