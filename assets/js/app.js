@@ -189,6 +189,18 @@
         drawer.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
       }));
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 900 && drawer.classList.contains("open")) {
+          drawer.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      }, { passive: true });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open")) {
+          drawer.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
     }
   }
 
@@ -524,12 +536,19 @@
         }
       });
     }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
-    items.forEach((el) => io.observe(el));
-    setTimeout(() => {
+    function revealInOrAboveViewport() {
       items.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight + 80) el.classList.add("is-visible");
+        if (el.classList.contains("is-visible")) return;
+        if (el.getBoundingClientRect().top < window.innerHeight + 80) {
+          el.classList.add("is-visible");
+          io.unobserve(el);
+        }
       });
-    }, 300);
+    }
+    items.forEach((el) => io.observe(el));
+    setTimeout(revealInOrAboveViewport, 300);
+    window.addEventListener("scroll", revealInOrAboveViewport, { passive: true });
+    window.addEventListener("hashchange", () => setTimeout(revealInOrAboveViewport, 80), { passive: true });
   }
 
   // Boot
