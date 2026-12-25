@@ -503,7 +503,7 @@
       });
       if (numEl) numEl.textContent = card.getAttribute("data-pillar-num") || "01";
       if (titleEl) titleEl.textContent = card.getAttribute("data-pillar-title") || "";
-      if (tagEl) tagEl.textContent = (card.getAttribute("data-pillar-tag") || "") + " · Hover or tap any card";
+      if (tagEl) tagEl.textContent = card.getAttribute("data-pillar-tag") || "";
     }
 
     cards.forEach((card) => {
