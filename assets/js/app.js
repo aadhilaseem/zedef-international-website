@@ -38,23 +38,26 @@
     document.querySelectorAll("[data-legal-entity]").forEach((el) => (el.textContent = (CFG.legal && CFG.legal.entityName) || "ZedEf International"));
     document.querySelectorAll("[data-legal-updated]").forEach((el) => (el.textContent = (CFG.legal && CFG.legal.lastUpdated) || "24 December 2026"));
 
-    // Build 2-desk WhatsApp selector
+    // Build 2-desk Admissions selector
     const list = document.getElementById("waDeskList");
     if (list) {
-      const msg = "Hello ZedEf International, I would like to enquire about KG 1 to Grade 7 admissions.";
+      const msg = "Hello, I would like to enquire about admission for my child at ZedEf International. Kindly share the details and guide me on the next steps.";
+      const gccMsg = "Hello, I would like to enquire about GCC admission for my child at ZedEf International. Kindly share the details and guide me on the next steps.";
+      const deskIcon = `<span class="wa-desk-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>`;
+
       const uaeDesk = UAE_WA
-        ? `<a class="wa-desk" href="${waUrl(UAE_WA, msg)}" target="_blank" rel="noopener noreferrer">
-             <div><strong>${CONTACT.uaeLabel || "GCC / UAE Desk"}</strong><span>${CONTACT.uaePhoneDisplay || UAE_WA}</span></div>
-             <span class="wa-desk-badge">Chat now &rarr;</span>
+        ? `<a class="wa-desk" href="${waUrl(UAE_WA, gccMsg)}" target="_blank" rel="noopener noreferrer">
+             <div class="wa-desk-info">${deskIcon}<div><strong>${CONTACT.uaeLabel || "GCC Admissions Desk"}</strong><span>${CONTACT.uaePhoneDisplay || UAE_WA}</span></div></div>
+             <span class="wa-desk-badge">Start Chat &rarr;</span>
            </a>`
-        : `<a class="wa-desk" href="${waUrl(INDIA_WA, "Hello ZedEf International (GCC Enquiry), I would like to enquire about KG 1 to Grade 7 admissions.")}" target="_blank" rel="noopener noreferrer">
-             <div><strong>${CONTACT.uaeLabel || "GCC / UAE Desk"}</strong><span>UAE number updating soon — connects to Admissions</span></div>
+        : `<a class="wa-desk" href="${waUrl(INDIA_WA, gccMsg)}" target="_blank" rel="noopener noreferrer">
+             <div class="wa-desk-info">${deskIcon}<div><strong>${CONTACT.uaeLabel || "GCC Admissions Desk"}</strong><span>Direct line updating soon — connects to Admissions</span></div></div>
              <span class="wa-desk-badge soon">Connect &rarr;</span>
            </a>`;
 
       const indiaDesk = `<a class="wa-desk" href="${waUrl(INDIA_WA, msg)}" target="_blank" rel="noopener noreferrer">
-           <div><strong>${CONTACT.indiaLabel || "India Desk"}</strong><span>${CONTACT.indiaPhoneDisplay || "+91 79077 34235"}</span></div>
-           <span class="wa-desk-badge">Chat now &rarr;</span>
+           <div class="wa-desk-info">${deskIcon}<div><strong>${CONTACT.indiaLabel || "Indian Admissions Desk"}</strong><span>${CONTACT.indiaPhoneDisplay || "+91 79077 34235"}</span></div></div>
+           <span class="wa-desk-badge">Start Chat &rarr;</span>
          </a>`;
 
       list.innerHTML = uaeDesk + indiaDesk;
@@ -149,11 +152,13 @@
         const phone = (document.getElementById("parentPhone").value || "").trim();
         const grade = document.getElementById("childGrade").value || "KG 1";
         const msg = [
-          "Hello ZedEf International Admissions,",
+          "Hello, I would like to enquire about admission for my child at ZedEf International.",
+          "",
           `Parent Name: ${name}`,
-          `WhatsApp: ${code} ${phone}`,
-          `Child's Grade: ${grade}`,
-          "I would like to know more about admissions.",
+          `Contact Number: ${code} ${phone}`,
+          `Grade: ${grade}`,
+          "",
+          "Kindly share the details and guide me on the next steps.",
         ].join("\n");
         const target = code === "+91" ? INDIA_WA : (UAE_WA || INDIA_WA);
         window.open(waUrl(target, msg), "_blank", "noopener,noreferrer");

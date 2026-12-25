@@ -14,13 +14,13 @@ window.ZEDEF_CONFIG = {
 
   // Contact details (fill UAE number & email once confirmed)
   contact: {
-    indiaLabel: "India Admissions Desk",
+    indiaLabel: "Indian Admissions Desk",
     indiaPhoneDisplay: "+91 79077 34235",
     indiaPhoneTel: "+917907734235",
     indiaWhatsAppNumber: "917907734235",
 
     // Fill GCC/UAE number once confirmed (digits only for wa.me, e.g. "971501234567")
-    uaeLabel: "GCC / UAE Admissions Desk",
+    uaeLabel: "GCC Admissions Desk",
     uaePhoneDisplay: "",
     uaeWhatsAppNumber: "",
 

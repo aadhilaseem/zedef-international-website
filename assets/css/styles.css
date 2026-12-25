@@ -1545,8 +1545,26 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   transition: all 0.22s ease; text-align: left; width: 100%;
 }
 .wa-desk:hover { border-color: var(--green); background: var(--mint-bg); transform: translateY(-2px); }
-.wa-desk strong { display: block; font-family: var(--font-display); font-size: 0.96rem; color: var(--navy-deep); }
-.wa-desk > div span { display: block; font-size: 0.82rem; color: var(--ink-muted); }
+.wa-desk-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.wa-desk-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #43B649 0%, #278539 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(56, 161, 56, 0.25);
+}
+.wa-desk strong { display: block; font-family: var(--font-display); font-size: 0.96rem; color: var(--navy-deep); line-height: 1.25; }
+.wa-desk-info > div span { display: block; font-size: 0.81rem; color: var(--ink-muted); margin-top: 2px; }
 .wa-desk-badge {
   display: inline-flex; align-items: center;
   padding: 6px 13px; border-radius: var(--radius-pill);
