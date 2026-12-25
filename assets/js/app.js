@@ -41,13 +41,13 @@
     // Build 2-desk WhatsApp selector
     const list = document.getElementById("waDeskList");
     if (list) {
-      const msg = "Hello ZedEf International, I would like to enquire about KG 1 to Grade 4 admissions.";
+      const msg = "Hello ZedEf International, I would like to enquire about KG 1 to Grade 7 admissions.";
       const uaeDesk = UAE_WA
         ? `<a class="wa-desk" href="${waUrl(UAE_WA, msg)}" target="_blank" rel="noopener noreferrer">
              <div><strong>${CONTACT.uaeLabel || "GCC / UAE Desk"}</strong><span>${CONTACT.uaePhoneDisplay || UAE_WA}</span></div>
              <span class="wa-desk-badge">Chat now &rarr;</span>
            </a>`
-        : `<a class="wa-desk" href="${waUrl(INDIA_WA, "Hello ZedEf International (GCC Enquiry), I would like to enquire about KG 1 to Grade 4 admissions.")}" target="_blank" rel="noopener noreferrer">
+        : `<a class="wa-desk" href="${waUrl(INDIA_WA, "Hello ZedEf International (GCC Enquiry), I would like to enquire about KG 1 to Grade 7 admissions.")}" target="_blank" rel="noopener noreferrer">
              <div><strong>${CONTACT.uaeLabel || "GCC / UAE Desk"}</strong><span>UAE number updating soon — connects to Admissions</span></div>
              <span class="wa-desk-badge soon">Connect &rarr;</span>
            </a>`;
@@ -343,7 +343,7 @@
       {
         badge: "Class Block · 40 min",
         title: "Interactive Live Class",
-        desc: "Engaging, concept-rich sessions led by friendly mentors using stories, questioning, collaborative games, and visual 3D aids designed for short primary attention spans.",
+        desc: "Engaging, concept-rich sessions led by friendly mentors using stories, questioning, collaborative games, and visual aids designed for growing learners' attention spans.",
         points: [
           "Active participation—every learner gets a voice",
           "Strengths-based encouragement with zero pressure",
