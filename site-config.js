@@ -9,6 +9,7 @@ window.ZEDEF_CONFIG = {
   brandName: "ZedEf International",
   brandShort: "ZedEf",
   tagline: "Excellence Beyond Boundaries",
+  enquiryUrl: "https://portal.zfschools.com/api/public_enquiry.php",
   siteUrl: "https://zfschools.com/",
   copyrightYear: "2026–2027",
 

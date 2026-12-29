@@ -142,7 +142,44 @@
       }, { passive: true });
     }
 
-    // Apply Form -> WhatsApp
+    // Apply Form -> portal enquiry (fire and forget) + WhatsApp
+    const COUNTRIES = { "+971": "UAE", "+966": "KSA", "+974": "Qatar", "+965": "Kuwait", "+973": "Bahrain", "+968": "Oman", "+91": "India" };
+    let modalOpenedAt = performance.now();
+    const applyModalEl = document.getElementById("applyModal");
+    if (applyModalEl) new MutationObserver(() => { if (applyModalEl.classList.contains("open")) { modalOpenedAt = performance.now(); const f = document.getElementById("applyForm"), th = document.getElementById("applyThanks"); if (f && th && !th.hidden) { th.hidden = true; f.hidden = false; } } }).observe(applyModalEl, { attributes: true, attributeFilter: ["class"] });
+    // Fixed grade list KG 1 to Grade 7; no category.
+    const FALLBACK = [{ name: "", grades: ["KG 1", "KG 2", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7"] }];
+    const catSel = document.getElementById("childCategory"), gradeSel = document.getElementById("childGrade"), catField = document.getElementById("categoryField");
+    function fillSel(sel, items, ph) { sel.innerHTML = ""; if (ph) sel.add(new Option(ph, "")); items.forEach((v) => sel.add(new Option(v, v))); }
+    function applyOptions(cats) {
+      const hasCat = cats.length && cats[0].name;
+      if (catField) catField.hidden = !hasCat;
+      catSel.required = !!hasCat; gradeSel.required = true;
+      const setGrades = () => { const c = cats.find((x) => x.name === catSel.value) || cats[0]; fillSel(gradeSel, c.grades); };
+      if (hasCat) {
+        catSel.innerHTML = "";
+        if (cats.length > 1) catSel.add(new Option("Select category", ""));
+        cats.forEach((c) => catSel.add(new Option(c.name, c.name)));
+        catSel.value = cats.length === 1 ? cats[0].name : "";
+        catSel.onchange = () => { const c = cats.find((x) => x.name === catSel.value); fillSel(gradeSel, c ? c.grades : [], "Select grade"); };
+        if (cats.length === 1) setGrades(); else { gradeSel.innerHTML = ""; gradeSel.add(new Option("Select grade", "")); }
+      } else setGrades();
+    }
+    applyOptions(FALLBACK);
+    function sendEnquiry(f, wait) {
+      const url = CFG.enquiryUrl;
+      if (!url) return wait ? Promise.reject(new Error("no url")) : undefined;
+      const q = new URLSearchParams(location.search);
+      const body = { form: "contact", name: f.name, phone: f.code.replace(/\D/g, "") + f.phone.replace(/\D/g, ""), course: f.grade, category: f.category, grade: f.grade, country: COUNTRIES[f.code] || "", message: f.call ? `Call back requested for ${f.label}` : `Admission enquiry for ${f.label}`, ...(f.call ? { preferred_time: "Call back" } : {}), landing_page: location.href, referrer: document.referrer, hp: f.hp, t: Math.round(performance.now() - modalOpenedAt) };
+      ["utm_source", "utm_medium", "utm_campaign"].forEach((k) => { if (q.get(k)) body[k] = q.get(k); });
+      const json = JSON.stringify(body);
+      if (wait) return fetch(url, { method: "POST", body: json, keepalive: true, mode: "cors", credentials: "omit", headers: { "Content-Type": "text/plain;charset=UTF-8" } }).then((r) => { if (!r.ok) throw new Error("bad status"); });
+      try {
+        fetch(url, { method: "POST", body: json, keepalive: true, mode: "cors", credentials: "omit", headers: { "Content-Type": "text/plain;charset=UTF-8" } }).catch(() => {});
+      } catch (_) {
+        try { navigator.sendBeacon && navigator.sendBeacon(url, new Blob([json], { type: "text/plain;charset=UTF-8" })); } catch (__) {}
+      }
+    }
     const form = document.getElementById("applyForm");
     if (form) {
       form.addEventListener("submit", (e) => {
@@ -150,16 +187,35 @@
         const name = (document.getElementById("parentName").value || "").trim();
         const code = document.getElementById("countryCode").value || "+971";
         const phone = (document.getElementById("parentPhone").value || "").trim();
-        const grade = document.getElementById("childGrade").value || "KG 1";
+        const grade = gradeSel.value, category = catField && !catField.hidden ? catSel.value : "";
+        const label = category ? `${grade} (${category})` : grade;
         const msg = [
           "Hello, I would like to enquire about admission for my child at ZedEf International.",
           "",
           `Parent Name: ${name}`,
           `Contact Number: ${code} ${phone}`,
-          `Grade: ${grade}`,
+          `Grade: ${label}`,
           "",
           "Kindly share the details and guide me on the next steps.",
         ].join("\n");
+        const hp = (document.getElementById("applyHp") || {}).value || "";
+        const errEl = document.getElementById("applyErr");
+        errEl.hidden = true;
+        if (e.submitter && e.submitter.value === "call") {
+          const btn = e.submitter, btnText = btn.textContent;
+          btn.disabled = true; btn.textContent = "Sending...";
+          sendEnquiry({ name, code, phone, grade, category, label, hp, call: true }, true).then(() => {
+            form.hidden = true;
+            const th = document.getElementById("applyThanks");
+            document.getElementById("applyThanksText").textContent = `Thank you. Our admissions team will call you on ${code} ${phone} soon.`;
+            th.hidden = false; th.focus();
+          }).catch(() => {
+            errEl.textContent = "We couldn't send your request. Please try again or continue on WhatsApp.";
+            errEl.hidden = false; errEl.focus();
+          }).finally(() => { btn.disabled = false; btn.textContent = btnText; });
+          return;
+        }
+        sendEnquiry({ name, code, phone, grade, category, label, hp });
         const target = code === "+91" ? INDIA_WA : (UAE_WA || INDIA_WA);
         window.open(waUrl(target, msg), "_blank", "noopener,noreferrer");
         closeModalById("applyModal");
@@ -322,7 +378,7 @@
     }
 
     function startAuto() {
-      clearInterval(autoTimer);
+      clearInterval(autoTimer); if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       autoTimer = setInterval(() => {
         if (!paused) {
           currentIdx = (currentIdx + 1) % factors.length;
