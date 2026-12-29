@@ -217,11 +217,11 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   backdrop-filter: blur(8px);
 }
 .pill-badge.hero-pill .dot { background: #FFB845; }
-.pill-badge.sen {
+.pill-badge.mentor {
   background: rgba(107, 92, 231, 0.12);
   color: #5848D6;
 }
-.pill-badge.sen .dot { background: #6B5CE7; }
+.pill-badge.mentor .dot { background: #6B5CE7; }
 
 /* Sections & Heads */
 .section { position: relative; padding: 84px 0; overflow: hidden; }
@@ -960,8 +960,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   .pillar-card.active .pillar-body { display: block; }
 }
 
-/* SEN / Every Child Is Unique Spotlight */
-.sen-banner {
+/* Mentor Support / Every Child Is Unique Spotlight */
+.mentor-banner {
   background: linear-gradient(135deg, #F4F1FF 0%, #EAF7FF 52%, #EDF9F1 100%);
   border: 1.5px solid #FFFFFF;
   border-radius: 32px;
@@ -972,18 +972,18 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   gap: 36px;
   align-items: center;
 }
-.sen-banner > * { min-width: 0; }
-.sen-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.sen-mini {
+.mentor-banner > * { min-width: 0; }
+.mentor-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mentor-mini {
   background: #FFFFFF;
   border-radius: 20px;
   padding: 20px;
   box-shadow: var(--shadow-soft);
   transition: transform 0.25s ease;
 }
-.sen-mini:hover { transform: translateY(-4px); }
-.sen-mini strong { display: block; font-family: var(--font-display); font-size: 0.96rem; color: var(--navy-deep); margin-bottom: 4px; }
-.sen-mini span { font-size: 0.85rem; color: var(--ink-muted); }
+.mentor-mini:hover { transform: translateY(-4px); }
+.mentor-mini strong { display: block; font-family: var(--font-display); font-size: 0.96rem; color: var(--navy-deep); margin-bottom: 4px; }
+.mentor-mini span { font-size: 0.85rem; color: var(--ink-muted); }
 
 /* About Organic Split + Vision/Mission below */
 .organic-split {
@@ -1600,7 +1600,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   .nav-links, .header-actions .btn { display: none; }
   .menu-toggle { display: inline-flex; }
   .hero { padding: 40px 0 48px; }
-  .hero-grid, .stem-layout, .organic-split, .sen-banner, .journey-creative, .cmp-stage {
+  .hero-grid, .stem-layout, .organic-split, .mentor-banner, .journey-creative, .cmp-stage {
     grid-template-columns: 1fr; gap: 30px;
   }
   .organic-split.reverse .stem-stage { order: 0; }
@@ -1693,11 +1693,11 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   .cmp-progress-track { margin-top: 12px; }
   .cmp-dots { margin-top: 12px; }
 
-  .method-row, .sen-cards, .vm-duo, .footer-grid { grid-template-columns: 1fr; }
+  .method-row, .mentor-cards, .vm-duo, .footer-grid { grid-template-columns: 1fr; }
   .day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-cta .btn { width: 100%; }
   .float-chip { display: none; }
-  .sen-banner, .contact-minimal { padding: 28px 20px; }
+  .mentor-banner, .contact-minimal { padding: 28px 20px; }
   .footer-bottom { padding-right: 0; }
   .site-footer { padding-bottom: 88px; }
   .wa-fab { width: 50px; height: 50px; right: 14px; bottom: 14px; }
