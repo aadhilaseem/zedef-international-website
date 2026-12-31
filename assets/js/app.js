@@ -325,8 +325,8 @@
         label: "Well-Being",
         oldTitle: "Long Exhausting Days",
         oldText: "Extended routines leave little energy left for family bonding, rest, or creative hobbies.",
-        newTitle: "15–20 Min Daily Physical & Wellness",
-        newText: "Dedicated 15–20 minutes of Physical & Wellness activities alongside mindful breaks protect emotional balance, posture, and eye health.",
+        newTitle: "Daily Physical & Wellness",
+        newText: "Morning Assembly & Wellness and mindful screen breaks support rest, eye care, stretching, hydration, and emotional balance.",
       },
     ];
 
@@ -499,7 +499,7 @@
         { title: "Parent-Teacher Meeting (PTM)", sub: "Scheduled PTM announcement, timing & mentor discussion notes", pill: "Upcoming PTM", cls: "warn" },
         { title: "Management Announcement", sub: "Term Innovation & Creative Showcase highlights", pill: "New", cls: "warn" },
         { title: "Mentor Conversation", sub: "Note on speaking confidence growth this week", pill: "Replied", cls: "info" },
-        { title: "Wellness Reminder", sub: "Dedicated 15–20 min Physical & Wellness & eye-break tips", pill: "Read", cls: "present" },
+        { title: "Wellness Reminder", sub: "Daily mindfulness, light movement & eye-break tips", pill: "Read", cls: "present" },
       ],
       progress: [
         { title: "English Communication", sub: "Reading fluency & expressive confidence", pill: "Exceeding", cls: "present" },
