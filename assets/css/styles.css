@@ -1734,3 +1734,201 @@ h1, h2, h3 { text-wrap: balance; }
 .status-pill.info { color: var(--navy); }
 .status-pill.warn { color: #8A4A00; }
 .day-card-num { letter-spacing: 0; text-transform: none; font-size: 0.8rem; }
+
+/* Banner-Style Daily Learning Flow ("A Day at ZedEf") */
+.day-tagline {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--teal-dark);
+  margin-top: 6px;
+}
+.day-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+.day-flow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #FFFFFF;
+  border: 2px solid #E3EEF6;
+  border-radius: 24px;
+  padding: 24px 14px 18px;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.day-flow-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+.day-flow-card:hover .icon-3d { transform: scale(1.1); }
+.day-flow-card .icon-3d { margin: 0 auto 14px; }
+.day-flow-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--navy-deep);
+  margin-bottom: 8px;
+}
+.day-flow-card p {
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+  flex: 1;
+}
+.df-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.df-arrow {
+  position: absolute;
+  top: 50%;
+  right: -19px;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #007A8E;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0, 122, 142, 0.28);
+  pointer-events: none;
+}
+.day-flow-card.df-green { border-color: #BCE7CA; background: linear-gradient(180deg, #F1FBF4 0%, #FFFFFF 46%); }
+.day-flow-card.df-green .df-pill { background: #DCF4E4; color: #165D30; }
+.day-flow-card.df-blue { border-color: #B9DCFB; background: linear-gradient(180deg, #EDF6FF 0%, #FFFFFF 46%); }
+.day-flow-card.df-blue .df-pill { background: #D8ECFF; color: #02427A; }
+.day-flow-card.df-amber { border-color: #F6DFA0; background: linear-gradient(180deg, #FFF8E6 0%, #FFFFFF 46%); }
+.day-flow-card.df-amber .df-pill { background: #FFF0C4; color: #754500; }
+.day-flow-card.df-coral { border-color: #F6C5CF; background: linear-gradient(180deg, #FFF0F3 0%, #FFFFFF 46%); }
+.day-flow-card.df-coral .df-pill { background: #FDE0E6; color: #8F1D37; }
+.day-flow-card.df-purple { border-color: #CFC8FA; background: linear-gradient(180deg, #F3F0FF 0%, #FFFFFF 46%); }
+.day-flow-card.df-purple .df-pill { background: #E9E4FF; color: #3D2B9A; }
+
+.day-flow-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #D3E8F6;
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+  margin: 0 auto 24px;
+  max-width: 820px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--navy-deep);
+  box-shadow: var(--shadow-soft);
+}
+.day-flow-note svg { color: var(--teal-dark); flex-shrink: 0; }
+
+.day-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.day-pillar-box {
+  position: relative;
+  background: linear-gradient(135deg, #023E54 0%, #055E6B 100%);
+  border-radius: 24px;
+  padding: 28px 26px 24px;
+  color: #FFFFFF;
+  box-shadow: var(--shadow-card);
+}
+.day-pillar-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFD84D;
+  color: #01213F;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+}
+.day-pillar-head .dp-icon { display: inline-flex; align-items: center; color: #01213F; }
+.day-pillar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+.day-pillar-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #F2FAFC;
+  line-height: 1.4;
+}
+.day-pillar-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #FFD84D;
+  font-weight: 800;
+}
+
+@media (max-width: 1120px) {
+  .day-flow-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    padding: 4px 2px 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-flow-card {
+    flex: 0 0 218px;
+    scroll-snap-align: start;
+  }
+  .df-arrow { display: none; }
+}
+@media (max-width: 820px) {
+  .day-pillars-grid { grid-template-columns: 1fr; }
+  .day-flow-note { border-radius: 18px; font-size: 0.86rem; }
+}
+@media (max-width: 640px) {
+  .day-flow-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+    padding: 0;
+  }
+  .day-flow-card {
+    padding: 20px 18px 16px;
+  }
+  .day-pillar-box { padding: 22px 18px 20px; }
+  .day-pillar-list { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .day-pillar-list li { font-size: 0.84rem; }
+}

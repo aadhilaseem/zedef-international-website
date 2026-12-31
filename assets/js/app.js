@@ -409,9 +409,9 @@
   function initDayCards() {
     const items = [
       {
-        badge: "Opening Experience",
-        title: "Morning Assembly & Wellness Activities",
-        desc: "A joyful, heart-warming start that grounds every child emotionally before learning begins—combining greetings, mindful breathing, gentle movement, and inspiring value reflections.",
+        badge: "Short Session",
+        title: "Morning Assembly & Wellness",
+        desc: "A joyful, heart-warming start that grounds every child emotionally before learning begins—combining warm greetings, values, mindfulness, and light movement.",
         points: [
           "Builds warmth, belonging, and positive mindset",
           "Simple wellness stretches and calm focus habits",
@@ -419,9 +419,9 @@
         ],
       },
       {
-        badge: "Class Block · 40 min",
-        title: "Interactive Live Class",
-        desc: "Engaging, concept-rich sessions led by friendly mentors using stories, questioning, collaborative games, and visual aids designed for growing learners' attention spans.",
+        badge: "Core Learning Block",
+        title: "Interactive Live Learning",
+        desc: "Teacher-led, concept-rich sessions using stories, discussions, collaborative games, and hands-on activities designed for growing learners' attention spans.",
         points: [
           "Active participation—every learner gets a voice",
           "Strengths-based encouragement with zero pressure",
@@ -429,9 +429,9 @@
         ],
       },
       {
-        badge: "Refresh Break · 10 min",
+        badge: "Short Break",
         title: "Mindful Screen Break",
-        desc: "A deliberate pause away from screens so young eyes rest, bodies stretch, and minds reset cleanly before the next engaging block.",
+        desc: "A healthy pause away from screens for rest, eye care, stretching, and hydration before the next engaging block.",
         points: [
           "Supports healthy eye-care and hydration habits",
           "Prevents screen fatigue and keeps energy balanced",
@@ -439,19 +439,19 @@
         ],
       },
       {
-        badge: "Class Block · 40 min",
-        title: "Mentor-Guided Practice",
-        desc: "Hands-on practice, language expression, and collaborative challenges where mentors observe learners closely and guide each student patiently.",
+        badge: "Practice Block",
+        title: "Guided Practice & Enrichment",
+        desc: "Language activities, voice & storytelling, aptitude challenges, and supportive feedback where mentors guide each student patiently.",
         points: [
           "Gentle real-time feedback that builds self-belief",
-          "Includes Voice Studio, global languages & aptitude fun",
+          "Includes voice & storytelling, global languages & aptitude fun",
           "Every child celebrates small wins daily",
         ],
       },
       {
-        badge: "Hands-On Exploration",
+        badge: "Enrichment Time",
         title: "STEM & WonderBox Time",
-        desc: "Offline tactile discovery where learners design, build, test, and proudly share their creations—turning curiosity into lasting real-world mastery.",
+        desc: "Hands-on building, discovery, experiments, and creative projects where learners proudly share their creations—turning curiosity into lasting mastery.",
         points: [
           "Predict–Build–Show discovery right at the study desk",
           "Sparks creativity, patience, and independent thinking",
