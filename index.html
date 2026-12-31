@@ -42,7 +42,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="assets/css/styles.min.css?v=19">
+  <link rel="stylesheet" href="assets/css/styles.min.css?v=18">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 
   <!-- Google Rich Results Schema (@graph: Organization + WebSite + FAQPage) -->
@@ -105,8 +105,8 @@
           },
           {
             "@type": "Question",
-            "name": "How is a typical school day structured?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A Day at ZedEf follows a structured, age-appropriate learning flow: Morning Assembly & Wellness (Short Session), Interactive Live Learning (Core Learning Block), Mindful Screen Break (Short Break), Guided Practice & Enrichment (Practice Block), and STEM & WonderBox Time (Enrichment Time)." }
+            "name": "How long are classes and breaks?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Each focused live class block runs for 40 minutes, followed by a refreshing 10-minute screen-free eye and movement break, plus dedicated 15–20 minutes of Physical & Wellness activities." }
           }
         ]
       }
@@ -658,99 +658,54 @@
       </div>
     </section>
 
-    <!-- SCHOOL DAY — Banner-Style Daily Learning Flow (Click any card to open detail modal!) -->
+    <!-- SCHOOL DAY — Click any card to open BLURRED detail modal (40 min class / 10 min break, NO clock times!) -->
     <section class="section section-sky" id="school-day">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="pill-badge"><span class="dot"></span>Our Daily Learning Flow</span>
-          <h2>A Day at <span class="grad-text">ZedEf</span></h2>
-          <p class="day-tagline">Learn &middot; Interact &middot; Explore &middot; Grow</p>
+          <span class="pill-badge"><span class="dot"></span>School Day Rhythm</span>
+          <h2>Balanced flow built for <span class="grad-text">young attention spans</span></h2>
         </div>
 
-        <div class="day-flow-grid reveal">
-          <button class="day-flow-card df-green" type="button" data-day-idx="0">
-            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-green)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><path d="M32 45V30" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 34c-8 0-14-5-14-13 8 0 14 5 14 13z" fill="#fff"/><path d="M32 29c7 0 12-5 12-12-7 0-12 5-12 12z" fill="#E8FFE8"/></svg></span>
-            <h3>Morning Assembly &amp; Wellness</h3>
-            <p>Warm greetings, values, mindfulness &amp; light movement.</p>
-            <span class="df-pill">Short Session</span>
-            <span class="df-arrow" aria-hidden="true">&#8250;</span>
+        <div class="day-meta-strip reveal">
+          <div class="day-duration-pill"><span class="tag-dot" style="background:var(--blue)"></span>Class Block: 40 min</div>
+          <div class="day-duration-pill"><span class="tag-dot" style="background:var(--green)"></span>Refresh Break: 10 min</div>
+        </div>
+
+        <div class="day-grid reveal">
+          <button class="day-card" type="button" data-day-idx="0">
+            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-amber)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><circle cx="32" cy="30" r="10" fill="#fff"/><path d="M18 46c3-6 25-6 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span>
+            <span class="day-card-num">Part 1</span>
+            <h3>Morning Assembly &amp; Wellness Activities</h3>
+            <span class="day-tap">Tap to view</span>
           </button>
 
-          <button class="day-flow-card df-blue" type="button" data-day-idx="1">
-            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-blue)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><rect x="15" y="19" width="34" height="22" rx="5" fill="#fff"/><path d="M27 25l10 5-10 5z" fill="#0255A0"/><rect x="12" y="43" width="40" height="4" rx="2" fill="#E3F2FF"/></svg></span>
-            <h3>Interactive Live Learning</h3>
-            <p>Teacher-led lessons, stories, discussions, &amp; hands-on activities.</p>
-            <span class="df-pill">Core Learning Block</span>
-            <span class="df-arrow" aria-hidden="true">&#8250;</span>
+          <button class="day-card" type="button" data-day-idx="1">
+            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-blue)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><rect x="16" y="20" width="32" height="22" rx="6" fill="#fff"/><path d="M27 26l10 5-10 5z" fill="#0255A0"/></svg></span>
+            <span class="day-card-num">Part 2 · 40 min</span>
+            <h3>Interactive Live Class</h3>
+            <span class="day-tap">Tap to view</span>
           </button>
 
-          <button class="day-flow-card df-amber" type="button" data-day-idx="2">
-            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-amber)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><path d="M19 28h20v10a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9V28z" fill="#fff"/><path d="M39 30h4a4 4 0 0 1 0 8h-4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M25 22c0-2 2-3 2-5M33 22c0-2 2-3 2-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <button class="day-card" type="button" data-day-idx="2">
+            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-green)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><path d="M32 16c-9 8-12 16-8 24 3 6 13 6 16 0 4-8 1-16-8-24z" fill="#fff"/></svg></span>
+            <span class="day-card-num">Part 3 · 10 min</span>
             <h3>Mindful Screen Break</h3>
-            <p>A healthy pause for rest, eye care, stretching &amp; hydration.</p>
-            <span class="df-pill">Short Break</span>
-            <span class="df-arrow" aria-hidden="true">&#8250;</span>
+            <span class="day-tap">Tap to view</span>
           </button>
 
-          <button class="day-flow-card df-coral" type="button" data-day-idx="3">
-            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-coral)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="7.5" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="32" r="3" fill="#fff"/></svg></span>
-            <h3>Guided Practice &amp; Enrichment</h3>
-            <p>Language activities, voice &amp; storytelling, aptitude and feedback.</p>
-            <span class="df-pill">Practice Block</span>
-            <span class="df-arrow" aria-hidden="true">&#8250;</span>
+          <button class="day-card" type="button" data-day-idx="3">
+            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-teal)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><circle cx="24" cy="28" r="7" fill="#fff"/><circle cx="40" cy="28" r="7" fill="#E1FAFD"/><path d="M14 46c2-7 16-7 18 0M32 46c2-7 16-7 18 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span>
+            <span class="day-card-num">Part 4 · 40 min</span>
+            <h3>Mentor-Guided Practice</h3>
+            <span class="day-tap">Tap to view</span>
           </button>
 
-          <button class="day-flow-card df-purple" type="button" data-day-idx="4">
-            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-purple)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><path d="M32 16l3.2 4.6 5.5-1.1 1 5.5 5.4 1.6-2 5.2 3.2 4.5-4.3 3.5.3 5.6-5.5.8-2.4 5-4.4-2.8-4.4 2.8-2.4-5-5.5-.8.3-5.6-4.3-3.5 3.2-4.5-2-5.2 5.4-1.6 1-5.5 5.5 1.1z" fill="#fff"/><circle cx="32" cy="33" r="6.5" fill="#5242D4"/></svg></span>
+          <button class="day-card" type="button" data-day-idx="4">
+            <span class="icon-3d" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g3d-purple)"/><ellipse cx="26" cy="18" rx="18" ry="8" fill="url(#g3d-shine)"/><rect x="18" y="18" width="28" height="28" rx="7" fill="#fff"/><path d="M24 32h16M32 24v16" stroke="#5242D4" stroke-width="5" stroke-linecap="round"/></svg></span>
+            <span class="day-card-num">Part 5</span>
             <h3>STEM &amp; WonderBox Time</h3>
-            <p>Hands-on building, discovery, experiments &amp; creative projects.</p>
-            <span class="df-pill">Enrichment Time</span>
+            <span class="day-tap">Tap to view</span>
           </button>
-        </div>
-
-        <div class="day-flow-note reveal">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span>A structured, age-appropriate learning flow with <strong>live classes</strong>, <strong>active breaks</strong> and <strong>enriching experiences</strong>.</span>
-        </div>
-
-        <div class="day-pillars-grid reveal">
-          <div class="day-pillar-box">
-            <div class="day-pillar-head">
-              <span class="dp-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              </span>
-              Teaching &amp; Mentorship
-            </div>
-            <ul class="day-pillar-list">
-              <li>Predict–Build–Show</li>
-              <li>Learning Bridge</li>
-              <li>WonderBox STEM</li>
-              <li>ZedEf Explorers</li>
-              <li>Visual 3D AR Ideas</li>
-              <li>Creative Clubs</li>
-              <li>Small Live Groups</li>
-              <li>Morning Assemblies</li>
-            </ul>
-          </div>
-
-          <div class="day-pillar-box">
-            <div class="day-pillar-head">
-              <span class="dp-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-              </span>
-              Records &amp; Facilities
-            </div>
-            <ul class="day-pillar-list">
-              <li>Progress Reports</li>
-              <li>Parent Dashboard</li>
-              <li>Pass Certificates</li>
-              <li>Attendance Report</li>
-              <li>Transfer Cert. (TC)</li>
-              <li>PTM Updates</li>
-              <li>Student Showcases</li>
-              <li>Mentor Messages</li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
@@ -861,8 +816,8 @@
             </button>
             <div class="faq-cat-panel">
               <div class="faq-qa">
-                <strong>How is a typical school day structured?</strong>
-                <p>A Day at ZedEf follows a structured, age-appropriate learning flow: a <strong>Short Session</strong> (Morning Assembly &amp; Wellness), a <strong>Core Learning Block</strong> (Interactive Live Learning), a <strong>Short Break</strong> (Mindful Screen Break), a <strong>Practice Block</strong> (Guided Practice &amp; Enrichment), and <strong>Enrichment Time</strong> (STEM &amp; WonderBox Time).</p>
+                <strong>How long are classes and breaks?</strong>
+                <p>Each focused live class block runs for <strong>40 minutes</strong>, followed by a refreshing <strong>10-minute</strong> screen-free eye and movement break to protect young eyes and energy.</p>
               </div>
               <div class="faq-qa">
                 <strong>How do you keep learners actively engaged?</strong>
@@ -1101,6 +1056,6 @@
   </button>
 
   <script src="site-config.js?v=18" defer></script>
-  <script src="assets/js/app.min.js?v=23" defer></script>
+  <script src="assets/js/app.min.js?v=21" defer></script>
 </body>
 </html>

@@ -325,8 +325,8 @@
         label: "Well-Being",
         oldTitle: "Long Exhausting Days",
         oldText: "Extended routines leave little energy left for family bonding, rest, or creative hobbies.",
-        newTitle: "Daily Physical & Wellness",
-        newText: "Morning Assembly & Wellness and mindful screen breaks support rest, eye care, stretching, hydration, and emotional balance.",
+        newTitle: "15–20 Min Daily Physical & Wellness",
+        newText: "Dedicated 15–20 minutes of Physical & Wellness activities alongside mindful breaks protect emotional balance, posture, and eye health.",
       },
     ];
 
@@ -409,9 +409,9 @@
   function initDayCards() {
     const items = [
       {
-        badge: "Short Session",
-        title: "Morning Assembly & Wellness",
-        desc: "A joyful, heart-warming start that grounds every child emotionally before learning begins—combining warm greetings, values, mindfulness, and light movement.",
+        badge: "Opening Experience",
+        title: "Morning Assembly & Wellness Activities",
+        desc: "A joyful, heart-warming start that grounds every child emotionally before learning begins—combining greetings, mindful breathing, gentle movement, and inspiring value reflections.",
         points: [
           "Builds warmth, belonging, and positive mindset",
           "Simple wellness stretches and calm focus habits",
@@ -419,9 +419,9 @@
         ],
       },
       {
-        badge: "Core Learning Block",
-        title: "Interactive Live Learning",
-        desc: "Teacher-led, concept-rich sessions using stories, discussions, collaborative games, and hands-on activities designed for growing learners' attention spans.",
+        badge: "Class Block · 40 min",
+        title: "Interactive Live Class",
+        desc: "Engaging, concept-rich sessions led by friendly mentors using stories, questioning, collaborative games, and visual aids designed for growing learners' attention spans.",
         points: [
           "Active participation—every learner gets a voice",
           "Strengths-based encouragement with zero pressure",
@@ -429,9 +429,9 @@
         ],
       },
       {
-        badge: "Short Break",
+        badge: "Refresh Break · 10 min",
         title: "Mindful Screen Break",
-        desc: "A healthy pause away from screens for rest, eye care, stretching, and hydration before the next engaging block.",
+        desc: "A deliberate pause away from screens so young eyes rest, bodies stretch, and minds reset cleanly before the next engaging block.",
         points: [
           "Supports healthy eye-care and hydration habits",
           "Prevents screen fatigue and keeps energy balanced",
@@ -439,19 +439,19 @@
         ],
       },
       {
-        badge: "Practice Block",
-        title: "Guided Practice & Enrichment",
-        desc: "Language activities, voice & storytelling, aptitude challenges, and supportive feedback where mentors guide each student patiently.",
+        badge: "Class Block · 40 min",
+        title: "Mentor-Guided Practice",
+        desc: "Hands-on practice, language expression, and collaborative challenges where mentors observe learners closely and guide each student patiently.",
         points: [
           "Gentle real-time feedback that builds self-belief",
-          "Includes voice & storytelling, global languages & aptitude fun",
+          "Includes Voice Studio, global languages & aptitude fun",
           "Every child celebrates small wins daily",
         ],
       },
       {
-        badge: "Enrichment Time",
+        badge: "Hands-On Exploration",
         title: "STEM & WonderBox Time",
-        desc: "Hands-on building, discovery, experiments, and creative projects where learners proudly share their creations—turning curiosity into lasting mastery.",
+        desc: "Offline tactile discovery where learners design, build, test, and proudly share their creations—turning curiosity into lasting real-world mastery.",
         points: [
           "Predict–Build–Show discovery right at the study desk",
           "Sparks creativity, patience, and independent thinking",
@@ -499,7 +499,7 @@
         { title: "Parent-Teacher Meeting (PTM)", sub: "Scheduled PTM announcement, timing & mentor discussion notes", pill: "Upcoming PTM", cls: "warn" },
         { title: "Management Announcement", sub: "Term Innovation & Creative Showcase highlights", pill: "New", cls: "warn" },
         { title: "Mentor Conversation", sub: "Note on speaking confidence growth this week", pill: "Replied", cls: "info" },
-        { title: "Wellness Reminder", sub: "Daily mindfulness, light movement & eye-break tips", pill: "Read", cls: "present" },
+        { title: "Wellness Reminder", sub: "Dedicated 15–20 min Physical & Wellness & eye-break tips", pill: "Read", cls: "present" },
       ],
       progress: [
         { title: "English Communication", sub: "Reading fluency & expressive confidence", pill: "Exceeding", cls: "present" },
