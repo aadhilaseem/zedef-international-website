@@ -325,8 +325,8 @@
         label: "Well-Being",
         oldTitle: "Long Exhausting Days",
         oldText: "Extended routines leave little energy left for family bonding, rest, or creative hobbies.",
-        newTitle: "15–20 Min Daily Physical & Wellness",
-        newText: "Dedicated 15–20 minutes of Physical & Wellness activities alongside mindful breaks protect emotional balance, posture, and eye health.",
+        newTitle: "Daily Physical & Wellness",
+        newText: "Dedicated daily Physical & Wellness activities alongside mindful breaks protect emotional balance, posture, and eye health.",
       },
     ];
 
@@ -419,7 +419,7 @@
         ],
       },
       {
-        badge: "Class Block · 40 min",
+        badge: "Class Block",
         title: "Interactive Live Class",
         desc: "Engaging, concept-rich sessions led by friendly mentors using stories, questioning, collaborative games, and visual aids designed for growing learners' attention spans.",
         points: [
@@ -429,7 +429,7 @@
         ],
       },
       {
-        badge: "Refresh Break · 10 min",
+        badge: "Refresh Break",
         title: "Mindful Screen Break",
         desc: "A deliberate pause away from screens so young eyes rest, bodies stretch, and minds reset cleanly before the next engaging block.",
         points: [
@@ -439,7 +439,7 @@
         ],
       },
       {
-        badge: "Class Block · 40 min",
+        badge: "Class Block",
         title: "Mentor-Guided Practice",
         desc: "Hands-on practice, language expression, and collaborative challenges where mentors observe learners closely and guide each student patiently.",
         points: [
@@ -499,7 +499,7 @@
         { title: "Parent-Teacher Meeting (PTM)", sub: "Scheduled PTM announcement, timing & mentor discussion notes", pill: "Upcoming PTM", cls: "warn" },
         { title: "Management Announcement", sub: "Term Innovation & Creative Showcase highlights", pill: "New", cls: "warn" },
         { title: "Mentor Conversation", sub: "Note on speaking confidence growth this week", pill: "Replied", cls: "info" },
-        { title: "Wellness Reminder", sub: "Dedicated 15–20 min Physical & Wellness & eye-break tips", pill: "Read", cls: "present" },
+        { title: "Wellness Reminder", sub: "Daily Physical & Wellness & eye-break tips", pill: "Read", cls: "present" },
       ],
       progress: [
         { title: "English Communication", sub: "Reading fluency & expressive confidence", pill: "Exceeding", cls: "present" },
