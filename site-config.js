@@ -20,10 +20,11 @@ window.ZEDEF_CONFIG = {
     indiaPhoneTel: "+917907734235",
     indiaWhatsAppNumber: "917907734235",
 
-    // Fill GCC/UAE number once confirmed (digits only for wa.me, e.g. "971501234567")
+    // UAE number is the default for calls and WhatsApp everywhere
     uaeLabel: "GCC Admissions Desk",
-    uaePhoneDisplay: "",
-    uaeWhatsAppNumber: "",
+    uaePhoneDisplay: "+971 58 540 1558",
+    uaePhoneTel: "+971585401558",
+    uaeWhatsAppNumber: "971585401558",
 
     // Optional official email (hidden cleanly while empty)
     email: "",

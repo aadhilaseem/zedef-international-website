@@ -9,10 +9,10 @@
   const CONTACT = CFG.contact || {};
   const FEATURES = CFG.features || {};
   const INDIA_WA = CONTACT.indiaWhatsAppNumber || "917907734235";
-  const UAE_WA = CONTACT.uaeWhatsAppNumber || "";
+  const UAE_WA = CONTACT.uaeWhatsAppNumber || "971585401558";
 
   function waUrl(number, message) {
-    const clean = String(number || INDIA_WA).replace(/\D/g, "");
+    const clean = String(number || UAE_WA).replace(/\D/g, "");
     return `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
   }
 
@@ -25,6 +25,10 @@
     document.querySelectorAll("[data-india-phone]").forEach((el) => {
       el.textContent = CONTACT.indiaPhoneDisplay || "+91 79077 34235";
       if (el.tagName === "A") el.href = `tel:${CONTACT.indiaPhoneTel || "+917907734235"}`;
+    });
+    document.querySelectorAll("[data-uae-phone]").forEach((el) => {
+      el.textContent = CONTACT.uaePhoneDisplay || "+971 58 540 1558";
+      if (el.tagName === "A") el.href = `tel:${CONTACT.uaePhoneTel || "+971585401558"}`;
     });
     document.querySelectorAll("[data-email-slot]").forEach((el) => {
       if (CONTACT.email) {
@@ -55,9 +59,10 @@
              <span class="wa-desk-badge soon">Connect &rarr;</span>
            </a>`;
 
-      const indiaDesk = `<a class="wa-desk" href="${waUrl(INDIA_WA, msg)}" target="_blank" rel="noopener noreferrer">
+      // India desk: call link to the Indian number; WhatsApp chat stays on the UAE number
+      const indiaDesk = `<a class="wa-desk" href="tel:${CONTACT.indiaPhoneTel || "+917907734235"}">
            <div class="wa-desk-info">${deskIcon}<div><strong>${CONTACT.indiaLabel || "Indian Admissions Desk"}</strong><span>${CONTACT.indiaPhoneDisplay || "+91 79077 34235"}</span></div></div>
-           <span class="wa-desk-badge">Start Chat &rarr;</span>
+           <span class="wa-desk-badge">Call &rarr;</span>
          </a>`;
 
       list.innerHTML = uaeDesk + indiaDesk;
@@ -216,7 +221,7 @@
           return;
         }
         sendEnquiry({ name, code, phone, grade, category, label, hp });
-        const target = code === "+91" ? INDIA_WA : (UAE_WA || INDIA_WA);
+        const target = UAE_WA;
         window.open(waUrl(target, msg), "_blank", "noopener,noreferrer");
         closeModalById("applyModal");
       });
